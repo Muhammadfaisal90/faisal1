@@ -1,0 +1,552 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Fashion Store · Responsive Products</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --yellow: #f4c542;
+      --light-yellow: #fff8e7;
+      --brown: #6f4e37;
+      --dark-brown: #4a2c1a;
+      --black: #1a1a1a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #fff8e7, #fdf2c4);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      padding-bottom: 2rem;
+    }
+    /* --- navbar --- */
+    .navbar { background: var(--brown) !important; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .navbar-brand { color: var(--yellow) !important; font-weight: 700; font-size: 1.8rem; letter-spacing: 1px; }
+    .nav-link { color: white !important; font-weight: 600; margin: 0 4px; border-radius: 30px; padding: 6px 16px !important; transition: 0.2s; }
+    .nav-link:hover { background: var(--yellow); color: var(--dark-brown) !important; }
+    .btn-search { background: var(--yellow); color: var(--dark-brown); border: none; border-radius: 30px; padding: 6px 20px; font-weight: 600; }
+    .btn-search:hover { background: white; color: var(--brown); }
+    .form-control { border: 2px solid var(--yellow); border-radius: 30px; }
+    .form-control:focus { border-color: var(--yellow); box-shadow: 0 0 0 0.25rem rgba(244,197,66,0.3); }
+
+    /* --- carousel : fully responsive banners --- */
+    .carousel-inner { 
+      border-radius: 0; 
+      overflow: hidden; 
+      background: #f0ebe0;
+    }
+    .carousel-item {
+      width: 100%;
+    }
+    .carousel-item img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 5;
+      object-fit: cover;
+      display: block;
+      background: #f0ebe0;
+    }
+    .carousel-control-prev-icon, .carousel-control-next-icon {
+      background-color: rgba(111,78,55,0.75);
+      border-radius: 50%;
+      padding: 18px;
+      background-size: 50%;
+    }
+
+    /* --- section title --- */
+    .section-title { text-align: center; color: var(--brown); font-weight: 700; margin: 50px 0 30px; letter-spacing: 1px; }
+
+    /* --- product card : fully responsive & equal height --- */
+    .product-card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.10);
+    }
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f8f3e7;
+      transition: 0.2s;
+    }
+    .product-card .card-body {
+      padding: 1.2rem 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-card .card-title {
+      color: var(--dark-brown);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .product-card .card-text {
+      color: #4f4a44;
+      font-size: 0.9rem;
+      flex: 1;
+      margin-bottom: 0.8rem;
+    }
+    .btn-buy {
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      font-weight: 600;
+      padding: 0.5rem 0.8rem;
+      border-radius: 40px;
+      transition: 0.2s;
+      width: 100%;
+      margin-top: 0.2rem;
+    }
+    .btn-buy:hover { background: var(--brown); color: white; }
+
+    /* --- cart button & panel --- */
+    .cart-btn {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      background: var(--yellow);
+      color: #000;
+      padding: 12px 22px;
+      border-radius: 60px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 1050;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .cart-btn:hover { transform: scale(1.03); background: #e8b73a; }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      max-width: 90vw;
+      height: 100vh;
+      background: white;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+      transition: 0.35s ease;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-panel.active { right: 0; }
+    .cart-header {
+      padding: 18px 22px;
+      background: var(--brown);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .cart-header h4 { margin: 0; font-weight: 600; }
+    .btn-close { filter: brightness(0) invert(1); opacity: 0.7; }
+    #cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      background: #fcf9f2;
+    }
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e2dcd2;
+      padding-bottom: 14px;
+      align-items: center;
+    }
+    .cart-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #ede7db;
+    }
+    .cart-item h6 { font-weight: 600; color: var(--dark-brown); margin: 0 0 4px; }
+    .cart-item p { margin: 0; font-weight: 500; color: #3d352c; }
+    .remove-btn {
+      background: #c0392b;
+      color: white;
+      border: none;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .remove-btn:hover { background: #a93226; }
+    .cart-footer {
+      padding: 18px 22px;
+      border-top: 1px solid #ddd;
+      background: #f5f0e8;
+      flex-shrink: 0;
+    }
+    .cart-footer h5 { font-weight: 700; color: var(--dark-brown); }
+
+    /* --- footer & about --- */
+    .custom-footer { background: var(--brown); color: #f5ede4; margin-top: 50px; }
+    .custom-footer a { color: #f5ede4; text-decoration: none; transition: 0.2s; }
+    .custom-footer a:hover { color: var(--yellow); }
+    .social-icon { display: inline-block; margin: 0 8px; font-size: 1.4rem; }
+    .copyright { background: rgba(0,0,0,0.2); padding: 14px; font-weight: 400; letter-spacing: 0.5px; }
+
+    /* --- responsive fine-tune for banners & cards --- */
+    @media (max-width: 992px) {
+      .carousel-item img { aspect-ratio: 16 / 4.5; }
+      .product-card img { height: 200px; }
+    }
+    @media (max-width: 768px) {
+      .navbar-brand { font-size: 1.5rem; }
+      .carousel-item img { aspect-ratio: 16 / 4; }
+      .product-card img { height: 180px; }
+      .cart-btn { top: 80px; right: 12px; padding: 10px 18px; font-size: 0.9rem; }
+      .cart-panel { width: 92vw; right: -92vw; }
+      .cart-panel.active { right: 0; }
+    }
+    @media (max-width: 576px) {
+      .carousel-item img { 
+        aspect-ratio: 16 / 3.5;
+        min-height: 150px;
+        max-height: 220px;
+      }
+      .product-card img { height: 160px; }
+      .section-title { font-size: 1.6rem; margin: 30px 0 20px; }
+    }
+    /* search highlight */
+    .highlight-border { border: 4px solid var(--yellow) !important; transition: 0.2s; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Fashion Store</a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <form class="d-flex" role="search" onsubmit="searchProduct(event)">
+        <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-search" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- CAROUSEL - FULLY RESPONSIVE BANNERS WITH CONSISTENT SIZING -->
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="b2.png" alt="Banner 1" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="b3.png" alt="Banner 2" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="b1.png" alt="Banner 3" class="d-block w-100">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- PRODUCTS GRID - FULLY RESPONSIVE -->
+<div class="container" id="products">
+  <h2 class="section-title">✨ Featured Collection</h2>
+  <div class="row g-4">
+    <!-- 9 products : each card uses .product-card and equal height -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c1.jfif" class="card-img-top" alt="Elegant Dress">
+        <div class="card-body">
+          <h5 class="card-title">Elegant Women's Dress</h5>
+          <p class="card-text">Premium fashion dress perfect for parties and events.</p>
+          <button class="btn btn-buy" onclick="addToCart('Elegant Women\'s Dress','Rs 3000','c1.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c2.jfif" class="card-img-top" alt="Stylish Handbag">
+        <div class="card-body">
+          <h5 class="card-title">Stylish Handbag</h5>
+          <p class="card-text">Trendy handbag designed for everyday elegance.</p>
+          <button class="btn btn-buy" onclick="addToCart('Stylish Handbag','Rs 2500','c2.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c3.jfif" class="card-img-top" alt="Premium Smart Watch">
+        <div class="card-body">
+          <h5 class="card-title">Premium Smart Watch</h5>
+          <p class="card-text">Smart design with advanced features and comfort.</p>
+          <button class="btn btn-buy" onclick="addToCart('Premium Smart Watch','Rs 4000','c3.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c4.jfif" class="card-img-top" alt="Wireless Headphones">
+        <div class="card-body">
+          <h5 class="card-title">Wireless Headphones</h5>
+          <p class="card-text">Crystal-clear sound with all-day listening comfort.</p>
+          <button class="btn btn-buy" onclick="addToCart('Wireless Headphones','Rs 2000','c4.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c5.jfif" class="card-img-top" alt="Luxury Smart Watch">
+        <div class="card-body">
+          <h5 class="card-title">Luxury Smart Watch</h5>
+          <p class="card-text">Modern smartwatch with fitness & style.</p>
+          <button class="btn btn-buy" onclick="addToCart('Luxury Smart Watch','Rs 4000','c5.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c6.jfif" class="card-img-top" alt="Professional Camera">
+        <div class="card-body">
+          <h5 class="card-title">Professional Camera</h5>
+          <p class="card-text">Capture stunning photos with professional quality.</p>
+          <button class="btn btn-buy" onclick="addToCart('Professional Camera','Rs 5000','c6.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c7.jfif" class="card-img-top" alt="Classic Wrist Watch">
+        <div class="card-body">
+          <h5 class="card-title">Classic Wrist Watch</h5>
+          <p class="card-text">Timeless watch crafted for style and precision.</p>
+          <button class="btn btn-buy" onclick="addToCart('Classic Wrist Watch','Rs 3500','c7.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c8.jfif" class="card-img-top" alt="Dior Sauvage Perfume">
+        <div class="card-body">
+          <h5 class="card-title">Dior Sauvage Perfume</h5>
+          <p class="card-text">Long-lasting fragrance with a bold and fresh scent.</p>
+          <button class="btn btn-buy" onclick="addToCart('Dior Sauvage Perfume','Rs 4500','c8.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex">
+      <div class="card product-card w-100">
+        <img src="c9.jfif" class="card-img-top" alt="All-in-One Makeup Kit">
+        <div class="card-body">
+          <h5 class="card-title">All-in-One Makeup Kit</h5>
+          <p class="card-text">Complete beauty kit for a flawless makeup look.</p>
+          <button class="btn btn-buy" onclick="addToCart('All-in-One Makeup Kit','Rs 2000','c9.jfif')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART BUTTON & PANEL -->
+<div class="cart-btn" onclick="toggleCart()">
+  🛒 Cart (<span id="cart-count">0</span>)
+</div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h4>Shopping Cart</h4>
+    <button class="btn-close" onclick="toggleCart()"></button>
+  </div>
+  <div id="cart-items"></div>
+  <div class="cart-footer">
+    <h5>Total: <span id="cart-total">Rs 0</span></h5>
+    <button class="btn btn-success w-100" type="button" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<!-- ABOUT + CONTACT -->
+<section id="about" class="container my-5">
+  <h2 class="section-title">About Us</h2>
+  <p class="text-center" style="color: #3d352c; max-width: 700px; margin: 0 auto;">Welcome to Fashion Store. We provide fashion products, watches, perfumes, electronics and beauty accessories at affordable prices.</p>
+  <div id="contact" style="height: 1px;"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="custom-footer">
+  <div class="d-flex justify-content-between p-4 border-bottom container flex-wrap">
+    <span>Follow us on social media:</span>
+    <div>
+      <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+  <div class="container text-center text-md-start py-5">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h6 class="text-uppercase mb-4">Fashion Store</h6>
+        <p>Discover the latest fashion trends, electronics, beauty products and accessories at affordable prices.</p>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h6 class="text-uppercase mb-4">Products</h6>
+        <p><a href="#">Women's Fashion</a></p>
+        <p><a href="#">Smart Watches</a></p>
+        <p><a href="#">Perfumes</a></p>
+        <p><a href="#">Beauty Products</a></p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h6 class="text-uppercase mb-4">Useful Links</h6>
+        <p><a href="#home">Home</a></p>
+        <p><a href="#products">Products</a></p>
+        <p><a href="#about">About Us</a></p>
+        <p><a href="#contact">Contact</a></p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h6 class="text-uppercase mb-4">Contact</h6>
+        <p><i class="fas fa-location-dot me-2"></i>Karachi, Pakistan</p>
+        <p><i class="fas fa-envelope me-2"></i>info@fashionstore.com</p>
+        <p><i class="fas fa-phone me-2"></i>+92 300 1234567</p>
+        <p><i class="fab fa-whatsapp me-2"></i>+92 300 1234567</p>
+      </div>
+    </div>
+  </div>
+  <div class="text-center p-3 copyright">© 2026 Fashion Store | All Rights Reserved</div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+  // ---------- CART LOGIC ----------
+  let cart = [];
+
+  function toggleCart() {
+    document.getElementById("cartPanel").classList.toggle("active");
+  }
+
+  function addToCart(name, price, image) {
+    const numericPrice = parseInt(price.replace(/\D/g, ''));
+    cart.push({ name, price: numericPrice, image });
+    updateCart();
+    document.getElementById("cartPanel").classList.add("active");
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+    const cartTotal = document.getElementById("cart-total");
+    cartItems.innerHTML = "";
+    let total = 0;
+    cart.forEach((item, index) => {
+      total += item.price;
+      cartItems.innerHTML += `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div>
+            <h6>${item.name}</h6>
+            <p>Rs ${item.price}</p>
+            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+          </div>
+        </div>
+      `;
+    });
+    cartCount.innerText = cart.length;
+    cartTotal.innerText = "Rs " + total;
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Your cart is empty. Add items before checkout.");
+      return;
+    }
+    fetch("save_order.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cart)
+    })
+    .then(async response => {
+      const text = await response.text();
+      let data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (response.ok && data && data.success) {
+        alert(data.message || 'Order saved successfully');
+        cart = [];
+        updateCart();
+        document.getElementById("cartPanel").classList.remove("active");
+      } else {
+        const msg = data && data.message ? data.message : text || 'Order could not be saved.';
+        alert('Error: ' + msg);
+      }
+    })
+    .catch(() => alert("Order could not be saved. Please try again."));
+  }
+
+  // ---------- SEARCH (responsive, highlights) ----------
+  function searchProduct(event) {
+    event.preventDefault();
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    const cards = document.querySelectorAll(".product-card");
+    let found = false;
+
+    if (query === "") {
+      cards.forEach(card => { card.style.display = "flex"; });
+      return;
+    }
+
+    cards.forEach(card => {
+      const title = card.querySelector(".card-title")?.innerText.toLowerCase() || "";
+      if (title.includes(query)) {
+        card.style.display = "flex";
+        found = true;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("highlight-border");
+        setTimeout(() => card.classList.remove("highlight-border"), 3000);
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    if (!found) {
+      cards.forEach(card => { card.style.display = "flex"; });
+      alert("Product not found");
+    }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
